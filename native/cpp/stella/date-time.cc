@@ -315,10 +315,16 @@ double getLocalTimeZone() {
      }
 #elif defined(__CYGWIN__)
     offset = - _timezone / (60.0 * 60.0);
-    if (daylight > 0) offset += 1.0;
+    // `daylight' only says whether the zone ever uses DST, so ask localtime:
+    { time_t now = time(0);
+      struct tm* ltime = localtime(&now);
+      if ((ltime != NULL) && (ltime->tm_isdst > 0)) offset += 1.0; }
 #else
     offset = - timezone / (60.0 * 60.0);
-    if (daylight > 0) offset += 1.0;
+    // `daylight' only says whether the zone ever uses DST, so ask localtime:
+    { time_t now = time(0);
+      struct tm* ltime = localtime(&now);
+      if ((ltime != NULL) && (ltime->tm_isdst > 0)) offset += 1.0; }
 #endif
 ;
     return (offset);
