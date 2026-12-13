@@ -33,7 +33,7 @@
 # Common-Lisp settings (edit to reflect your environment):
 #
 
-LISP = acl # name of your Common-Lisp executable
+LISP = sbcl # name of your Common-Lisp executable
 
 #
 # C/C++ Compiler settings (edit to reflect your environment):
@@ -81,8 +81,8 @@ compile: edit-root-directory
 #
 
 c++:
-	cd logic; \
-	$(MAKE) $(MFLAGS) PWD=`pwd` CC=$(CC) CXX=$(CXX) CFLAGS="$(CFLAGS)"
+	cd native/cpp/powerloom && \
+	$(MAKE) CC=$(CC) CXX=$(CXX) CFLAGS="$(CFLAGS)"
 
 #
 # Cleaning up
@@ -98,10 +98,17 @@ kill-c++-sources:
 	find ./ -name '*.hh' -exec /bin/rm -rf {} \;
 	find ./ -name '*.cc' -exec /bin/rm -rf {} \;
 
-clean:
-	cd logic; $(MAKE) $(MFLAGS) PWD=`pwd` clean
+CPP-DIRS = stella/cpp-lib stella logic/extensions logic utilities \
+           sdbc rdbms powerloom
 
-extraclean: clean
-	cd bin; find ./ ! -type d -exec /bin/rm -rf {} \;
+clean:
+	for dir in $(CPP-DIRS); do \
+	  (cd native/cpp/$$dir && $(MAKE) clean) || exit 1; \
+	done
+
+extraclean:
+	for dir in $(CPP-DIRS); do \
+	  (cd native/cpp/$$dir && $(MAKE) extraclean) || exit 1; \
+	done
+	/bin/rm -rf native/lisp/bin
 	/bin/rm -f *~ \#* .#*
-	cd logic; $(MAKE) $(MFLAGS) PWD=`pwd` extraclean

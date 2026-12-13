@@ -64,4 +64,4 @@ clean:
 
 extraclean: clean
 	/bin/rm -f *~ .*~ \#* .\#*
-	cd gc; rm -f $(GC-LIB); $(MAKE) $(MFLAGS) clean
+	if [ -d gc ]; then cd gc && rm -f $(GC-LIB) && $(MAKE) $(MFLAGS) clean; fi
