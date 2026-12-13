@@ -17,7 +17,7 @@ sbcl --load load-powerloom.lisp     # compile (first run only, about 10 seconds)
 Then at the SBCL prompt:
 
 ```lisp
-(powerloom)                         ; enter the PL-USER |= listener; (stop) leaves it
+(powerloom)                         ; enter the PL-USER |= listener; the bare word stop (not (stop)) leaves it
 (in-package "STELLA")               ; or drive PowerLoom directly from the Lisp REPL
 ```
 

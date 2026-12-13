@@ -50,13 +50,13 @@ You are now at the `PL-USER |= ` prompt. Try:
 ## 5. Exit the listener (and SBCL)
 From the `PL-USER |=` prompt:
 ```lisp
-(stop)           ; returns you to the SBCL `*` prompt
+stop             ; bare word, no parentheses; returns you to the SBCL `*` prompt
 ```
 Ctrl-D at the `PL-USER |=` prompt does the same thing. Once you're back at the SBCL `*` prompt:
 ```lisp
 (sb-ext:exit)    ; or Ctrl-D again
 ```
-Tip: staying at the SBCL prompt after `(stop)` keeps PowerLoom loaded in memory, so you can re-enter with `(powerloom)` instantly instead of paying the load cost again.
+Tip: staying at the SBCL prompt after `stop` keeps PowerLoom loaded in memory, so you can re-enter with `(powerloom)` instantly instead of paying the load cost again.
 
 ## 6. (Optional) Run PowerLoom commands directly from the Lisp prompt
 Instead of `(powerloom)`, you can skip the listener entirely and drive PowerLoom from the SBCL REPL:
