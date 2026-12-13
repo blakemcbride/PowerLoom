@@ -23,6 +23,6 @@ int main(int count, const char** arguments) {
     logic::powerloom();
   }
   runHooks(oSTELLA_EXIT_HOOKSo, NULL);
-  return (1);
+  return (0);
 }
 

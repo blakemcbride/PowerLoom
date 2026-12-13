@@ -13,6 +13,6 @@ int main() {
   startupLogicSystem();
   stella::stringChangeModule("PL-USER");
   logic::powerloom();
-  return (1);
+  return (0);
 }
 

@@ -433,7 +433,7 @@ Object* defmain(Cons* varlist, Cons* body) {
           else if ((oTRANSLATOROUTPUTLANGUAGEo == KWD_MACROS_CPP) ||
               ((oTRANSLATOROUTPUTLANGUAGEo == KWD_MACROS_CPP_STANDALONE) ||
                (oTRANSLATOROUTPUTLANGUAGEo == KWD_MACROS_IDL))) {
-            return (listO(6, SYM_MACROS_STELLA_DEFUN, cons(mainname, cons(SYM_MACROS_STELLA_INTEGER, NIL)), NIL, KWD_MACROS_PUBLICp, SYM_MACROS_STELLA_TRUE, startupfunctioncall->concatenate(body->concatenate(cons(listO(3, SYM_MACROS_STELLA_RETURN, wrapInteger(1), NIL), NIL), 0), 0)));
+            return (listO(6, SYM_MACROS_STELLA_DEFUN, cons(mainname, cons(SYM_MACROS_STELLA_INTEGER, NIL)), NIL, KWD_MACROS_PUBLICp, SYM_MACROS_STELLA_TRUE, startupfunctioncall->concatenate(body->concatenate(cons(listO(3, SYM_MACROS_STELLA_RETURN, wrapInteger(0), NIL), NIL), 0), 0)));
           }
           else if (oTRANSLATOROUTPUTLANGUAGEo == KWD_MACROS_JAVA) {
             return (listO(3, SYM_MACROS_STELLA_DEFUN, mainname, listO(4, cons(cons(localGensym("ARGV"), cons(listO(5, SYM_MACROS_STELLA_ARRAY, NIL, SYM_MACROS_STELLA_OF, SYM_MACROS_STELLA_STRING, NIL), NIL)), NIL), KWD_MACROS_PUBLICp, SYM_MACROS_STELLA_TRUE, startupfunctioncall->concatenate(body->concatenate(NIL, 0), 0))));
@@ -451,7 +451,7 @@ Object* defmain(Cons* varlist, Cons* body) {
           else if ((oTRANSLATOROUTPUTLANGUAGEo == KWD_MACROS_CPP) ||
               ((oTRANSLATOROUTPUTLANGUAGEo == KWD_MACROS_CPP_STANDALONE) ||
                (oTRANSLATOROUTPUTLANGUAGEo == KWD_MACROS_IDL))) {
-            return (listO(6, SYM_MACROS_STELLA_DEFUN, cons(mainname, cons(SYM_MACROS_STELLA_INTEGER, NIL)), listO(3, cons(v1Name, cons(SYM_MACROS_STELLA_INTEGER, NIL)), cons(v2Name, cons(listO(5, SYM_MACROS_STELLA_ARRAY, NIL, SYM_MACROS_STELLA_OF, SYM_MACROS_STELLA_STRING, NIL), NIL)), NIL), KWD_MACROS_PUBLICp, SYM_MACROS_STELLA_TRUE, startupfunctioncall->concatenate(body->concatenate(cons(listO(3, SYM_MACROS_STELLA_RETURN, wrapInteger(1), NIL), NIL), 0), 0)));
+            return (listO(6, SYM_MACROS_STELLA_DEFUN, cons(mainname, cons(SYM_MACROS_STELLA_INTEGER, NIL)), listO(3, cons(v1Name, cons(SYM_MACROS_STELLA_INTEGER, NIL)), cons(v2Name, cons(listO(5, SYM_MACROS_STELLA_ARRAY, NIL, SYM_MACROS_STELLA_OF, SYM_MACROS_STELLA_STRING, NIL), NIL)), NIL), KWD_MACROS_PUBLICp, SYM_MACROS_STELLA_TRUE, startupfunctioncall->concatenate(body->concatenate(cons(listO(3, SYM_MACROS_STELLA_RETURN, wrapInteger(0), NIL), NIL), 0), 0)));
           }
           else {
           }

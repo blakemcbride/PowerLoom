@@ -424,7 +424,7 @@ FALSE.  There can only be one DEFMAIN per module."
               :PUBLIC? TRUE
               && startupFunctionCall
               && body
-              (return 1)))))
+              (return 0)))))
         (:java
          (return
            (bquote 
@@ -469,7 +469,7 @@ FALSE.  There can only be one DEFMAIN per module."
               :PUBLIC? TRUE
               && startupFunctionCall
               && body
-              (return 1)))
+              (return 0)))
            ))
         (otherwise NULL))))
     (walk-error "`defmain' is not supported for " (translator-output-language))

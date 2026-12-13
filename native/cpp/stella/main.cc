@@ -15,6 +15,6 @@ int main(int count, const char** arguments) {
       std::cout << "Bye!" << std::endl;
     }
   }
-  return (1);
+  return (0);
 }
 

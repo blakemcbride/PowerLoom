@@ -17,6 +17,6 @@ int main() {
   startupPowerloomExtensionsSystem();
   stella::stringChangeModule("PL-USER");
   logic::powerloom();
-  return (1);
+  return (0);
 }
 

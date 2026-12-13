@@ -13,6 +13,6 @@ int main() {
   testTransactions();
   testPreparedStatement();
   std::cout << "done!" << std::endl;
-  return (1);
+  return (0);
 }
 

@@ -637,7 +637,7 @@ FALSE.  There can only be one DEFMAIN per module."
            (CONCATENATE STARTUPFUNCTIONCALL
             (CONCATENATE BODY
              (CONS
-              (LIST* SYM-MACROS-STELLA-RETURN (WRAP-INTEGER 1) NIL)
+              (LIST* SYM-MACROS-STELLA-RETURN (WRAP-INTEGER 0) NIL)
               NIL))))))
         ((CL:EQ *TRANSLATOROUTPUTLANGUAGE* KWD-MACROS-JAVA)
          (CL:RETURN-FROM %DEFMAIN
@@ -735,7 +735,7 @@ FALSE.  There can only be one DEFMAIN per module."
            (CONCATENATE STARTUPFUNCTIONCALL
             (CONCATENATE BODY
              (CONS
-              (LIST* SYM-MACROS-STELLA-RETURN (WRAP-INTEGER 1) NIL)
+              (LIST* SYM-MACROS-STELLA-RETURN (WRAP-INTEGER 0) NIL)
               NIL))))))
         (CL:T))))
      (CL:LET* ((*PRINTREADABLY?* CL:T))
