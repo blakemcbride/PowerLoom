@@ -1,1 +1,12 @@
 native/lisp/bin/
+
+# C++ build outputs (make c++)
+*.o
+*.a
+native/cpp/lib/
+native/cpp/powerloom/powerloom
+native/cpp/stella/cpp-lib/gc
+native/cpp/stella/cpp-lib/gc-8.0.4/
+
+# Created by make lisp
+translations.lisp.in

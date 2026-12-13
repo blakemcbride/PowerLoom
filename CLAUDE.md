@@ -11,7 +11,7 @@ PowerLoom 5.0.0 (USC ISI), a logic-based knowledge representation and reasoning 
 Run everything from the project root; the loader resolves paths from its own location.
 
 ```bash
-sbcl --load load-powerloom.lisp     # compile (first run: several minutes) and load
+sbcl --load load-powerloom.lisp     # compile (first run only, about 10 seconds) and load
 ```
 
 Then at the SBCL prompt:
@@ -38,7 +38,7 @@ Java version (prebuilt jars in `native/java/lib/`, no build needed):
 
 Force a clean Lisp recompile by deleting `native/lisp/bin/` (git-ignored fasl cache, keyed by Lisp version).
 
-Root `Makefile`: `make lisp` compiles under SBCL (`LISP = sbcl`), `make c++` builds in `native/cpp/powerloom` (untested here; `native/cpp/lib` does not exist yet), `make clean` removes C++ objects, and `make extraclean` also deletes the fasl cache. Avoid `kill-lisp-sources`: it deletes every `.lisp` file in the tree, including `load-powerloom.lisp`. `native/java/pom.xml` is the Maven build for the Java side.
+Root `Makefile`: `make lisp` compiles under SBCL (`LISP = sbcl`), `make c++` builds `native/cpp/powerloom/powerloom` and the shared libraries in `native/cpp/lib/` (run it with `./powerloom --c++`; the binary always exits with status 1), `make clean` removes C++ objects, and `make extraclean` also deletes the fasl cache. Avoid `kill-lisp-sources`: it deletes every `.lisp` file in the tree, including `load-powerloom.lisp`. `native/java/pom.xml` is the Maven build for the Java side.
 
 ## Architecture
 

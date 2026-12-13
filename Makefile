@@ -42,7 +42,10 @@ LISP = sbcl # name of your Common-Lisp executable
 # GNU gcc/g++ settings:
 CXX    = g++
 CC     = gcc
-CFLAGS = -w -g -O2
+# -fPIC is needed for the shared libraries.  -std=gnu++14 is needed because
+# the translated code uses `concept' and `requires' as identifiers, which
+# are keywords from C++20 on.
+CFLAGS = -w -g -O2 -fPIC -std=gnu++14
 
 # Sparcworks settings:
 #CXX    = CC
@@ -82,7 +85,7 @@ compile: edit-root-directory
 
 c++:
 	cd native/cpp/powerloom && \
-	$(MAKE) CC=$(CC) CXX=$(CXX) CFLAGS="$(CFLAGS)"
+	$(MAKE) CC="$(CC)" CXX="$(CXX)" CFLAGS="$(CFLAGS)"
 
 #
 # Cleaning up
